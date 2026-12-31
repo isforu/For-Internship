@@ -1,5 +1,6 @@
 import { QrCode, ShieldCheck } from 'lucide-react';
 import logoDark from '../../assets/interniqo-logo-dark.png';
+import ceoSignature from '../../assets/ceo-signature.png';
 
 export function CertificatePreview({ compact = false }) {
   return (
@@ -58,9 +59,15 @@ export function CertificatePreview({ compact = false }) {
                 </div>
               </div>
 
-              <div className="text-center">
-                <div className="h-6 w-24 border-b border-slate-300" />
-                <p className="mt-1 text-[10px] font-medium text-ink-muted">Authorized Signatory</p>
+              <div className="flex flex-col items-center text-center">
+                <img
+                  src={ceoSignature}
+                  alt="CEO Signature"
+                  className="-mb-1 h-9 w-auto object-contain"
+                />
+                <div className="h-px w-28 bg-slate-300" />
+                <p className="mt-1 text-[10px] font-semibold text-navy">Authorized Signatory</p>
+                <p className="text-[9px] text-ink-muted">CEO, INTERNIQO</p>
               </div>
 
               <div className="flex flex-col items-center">

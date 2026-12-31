@@ -13,6 +13,7 @@ import { evaluateAndUpdateCompletion } from './completionService.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const LOGO_PATH = path.resolve(__dirname, '../assets/interniqo-logo-dark.png');
+const SIGNATURE_PATH = path.resolve(__dirname, '../assets/ceo-signature.png');
 const CERT_DIR = path.resolve(process.cwd(), 'certificates');
 
 export async function generateCertificateNumber() {
@@ -247,7 +248,11 @@ export async function generateCertificatePdf({
       .fontSize(9)
       .text(`Verify: ${verificationUrl}`, 62, h - 94, { width: 320 });
 
-    // Bottom center signature
+    // Bottom center CEO signature
+    if (fs.existsSync(SIGNATURE_PATH)) {
+      const sigW = 122;
+      doc.image(SIGNATURE_PATH, (w - sigW) / 2, h - 154, { width: sigW });
+    }
     doc
       .moveTo(w / 2 - 80, h - 98)
       .lineTo(w / 2 + 80, h - 98)
@@ -263,7 +268,7 @@ export async function generateCertificatePdf({
       .fillColor('#697386')
       .font('Helvetica')
       .fontSize(9)
-      .text('INTERNIQO Certification Office', w / 2 - 80, h - 75, { align: 'center', width: 160 });
+      .text('CEO, INTERNIQO', w / 2 - 80, h - 75, { align: 'center', width: 160 });
 
     // Bottom right QR code
     doc.image(qrBuffer, w - 154, h - 160, { width: 92, height: 92 });
