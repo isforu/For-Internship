@@ -1,0 +1,58 @@
+import {
+  Award,
+  BarChart3,
+  Brain,
+  CheckSquare,
+  ClipboardCheck,
+  Cloud,
+  Code2,
+  Coffee,
+  Compass,
+  Cpu,
+  CreditCard,
+  GitBranch,
+  Globe,
+  Layers,
+  Layout,
+  LineChart,
+  Palette,
+  Server,
+  ShieldCheck,
+  Smartphone,
+  Terminal,
+  Trophy,
+  UploadCloud,
+  UserPlus,
+} from 'lucide-react';
+
+const ICON_MAP = {
+  Globe,
+  Layout,
+  Server,
+  Layers,
+  Brain,
+  Cpu,
+  LineChart,
+  BarChart3,
+  Terminal,
+  Coffee,
+  Smartphone,
+  Palette,
+  ShieldCheck,
+  Cloud,
+  GitBranch,
+  UserPlus,
+  Compass,
+  CheckSquare,
+  Code2,
+  UploadCloud,
+  ClipboardCheck,
+  Trophy,
+  CreditCard,
+  Award,
+};
+
+export function DynamicIcon({ name, className = 'h-5 w-5' }) {
+  const IconComponent = ICON_MAP[name] || Code2;
+  return <IconComponent className={className} />;
+}
